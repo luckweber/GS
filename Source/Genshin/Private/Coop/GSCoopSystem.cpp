@@ -34,7 +34,7 @@ void AGSCoopSystem::Tick(float DeltaTime)
 	CleanupInactiveSessions();
 }
 
-bool AGSCoopSystem::HostSession(const FString& SessionName, const FString& WorldName, int32 MaxPlayers, const FString& Password)
+bool AGSCoopSystem::HostSession(const FString& SessionName, const FString& WorldName, int32 PlayerLimit, const FString& Password)
 {
 	// Check if already in a session
 	if (CoopStatus != EGSCoopStatus::Disconnected)
@@ -46,7 +46,7 @@ bool AGSCoopSystem::HostSession(const FString& SessionName, const FString& World
 	CurrentSession.SessionID = FString::Printf(TEXT("Session_%d"), FDateTime::Now().ToUnixTimestamp());
 	CurrentSession.HostName = SessionName;
 	CurrentSession.WorldName = WorldName;
-	CurrentSession.MaxPlayers = MaxPlayers;
+	CurrentSession.MaxPlayers = PlayerLimit;
 	CurrentSession.CurrentPlayers = 1;
 	CurrentSession.DefaultPermission = EGSCoopPermission::JoinWorld;
 	CurrentSession.bIsPasswordProtected = !Password.IsEmpty();

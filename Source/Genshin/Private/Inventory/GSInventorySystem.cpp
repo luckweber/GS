@@ -3,6 +3,15 @@
 #include "Inventory/GSInventorySystem.h"
 #include "Engine/World.h"
 
+UGSInventoryItemData::UGSInventoryItemData()
+{
+	// Initialize default values
+	ItemData.ItemID = TEXT("Unknown");
+	ItemData.ItemName = TEXT("Unknown Item");
+	ItemData.ItemDescription = TEXT("A mysterious item");
+	ItemData.ItemType = EGSItemType::Other;
+	ItemData.Rarity = EGSRarity::Common;
+}
 
 AGSInventorySystem::AGSInventorySystem()
 {

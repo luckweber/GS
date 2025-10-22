@@ -12,7 +12,8 @@
 UGSAttackAbility::UGSAttackAbility()
 {
 	// Set up ability properties
-	AbilityTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Attack")));
+	FGameplayTag AttackTag = FGameplayTag::RequestGameplayTag(FName("Ability.Attack"));
+	SetAssetTags(FGameplayTagContainer(AttackTag));
 	CooldownDuration = 1.0f;
 	EnergyCost = 0.0f;
 	StaminaCost = 0.0f;

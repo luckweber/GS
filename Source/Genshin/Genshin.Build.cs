@@ -23,7 +23,8 @@ public class Genshin : ModuleRules
 			"NavigationSystem",
 			"AIModule",
 			"Niagara",
-			"PhysicsCore"
+			"PhysicsCore",
+			"Json"
 		});
 	}
 }

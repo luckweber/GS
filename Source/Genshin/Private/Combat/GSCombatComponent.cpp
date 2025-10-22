@@ -1672,3 +1672,17 @@ void UGSCombatComponent::BroadcastEnergyChanged()
 {
 	OnEnergyChanged.Broadcast(CurrentEnergy, MaxEnergy);
 }
+
+bool UGSCombatComponent::IsCombatAbilityOnCooldown(const FString& AbilityName) const
+{
+	// Check if ability is on cooldown
+	for (const FGSCombatAbility& Ability : AvailableAbilities)
+	{
+		if (Ability.AbilityName == AbilityName)
+		{
+			// Check if the cooldown timer is still active
+			return CooldownTimer > 0.0f;
+		}
+	}
+	return false;
+}
